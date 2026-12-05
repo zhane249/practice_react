@@ -5,7 +5,10 @@ import closeupFridge from "../images/closeup_fridge.png";
 import insideFridge from "../images/inside_fridge.png"
 import kitchen from "../images/fridge_layout.jpg"
 import board from "../images/board.png"
-
+import hamPotato from "../images/ham_potato.jpg"
+import mushroomPH from "../images/mushroom_potato_ham.jpg"
+import tomatoES from "../images/tomato_egg_scallion.jpg"
+import tomatoShrimp from "../images/tomato_shrimp.jpg"
 // let loadingImages = [logo, closeupFridge, insideFridge];
 
 let root = createRoot(document.getElementById("diary"));
@@ -42,6 +45,32 @@ let groceries = [{
 
 ]
 
+const recipe =[
+    {
+        name: "Tomato Egg Stirfry",
+        image: tomatoES,
+        ingredients: ["tomato", "egg", "greenonion"],
+        instructions: "Prepare 3 eggs and 1 tomato, and 1 green onion. Beat the three eggs in one bowl and heat up the pan, add in oil. Pour the egg mixture into the pan, and as it solidifies chop the 1 tomato into wedges and the 1 green onion finely horizontally. Once the egg is half done transfer back into initial mixture bowl, and add in the scallions and tomatoes. Keep lid covered on medium heat until the tomatoes soften, and add a teaspoon of sugar. Next add in the half cook eggs and continue to stir with spoon. Add in splash of soy sauce and a teaspoon of black vinegar. Once the flavors are absorbed add in a squeeze of ketchup."
+    },
+    {
+        name: "Tomato and Shrimp",
+        image: tomatoShrimp,
+        ingredients: ["tomato", "shrimp"],
+        instructions: "Cut tomatoes into wedges, and remove shrimp lines. use ginger mince and garlic, and stiryfry in oil on medium heat. Pour shrimp into pot and quick stiryfry until color changes to red, then pour in cut tomatoes and other veggies to continue stir. Add a teaspoon of salt and half teaspoon of sugar, two teaspoons of soy sauce and half a teaspoon of vinegar, stir evenly and add in some water, add in a splash of ketchup at the end to enhance flavor."
+    },
+    {
+        name: "Ham and Potato",
+        image: hamPotato,
+        ingredients: ["ham", "potato"],
+        instructions: "Preheat oven to 190 degrees celcius and lightly greese baking dish with butter. Layer thin slices of potatoes, diced ham, and chopped onion in, alternating layers. Melt butter until bubbly in saucepan, and whisk in flour, salt, black peppers, garli powder, cooking for 1 minute. Gradually pour in cold milk whilst whisking constantly until mixture thickens about 5 minutes. remove saucepan from heat and stir in cheddar cheese until melted, pour cheese sauce evenly over layered ham and potatoes in the baking tray. Cover dish in alumnimum foil and bake for 45 minutes, let casserole stand for 5 minutes before serving."
+    },
+    {
+        name: "Mushroom, Potato and Ham",
+        image: mushroomPH,
+        ingredients: ["mushroom", "potato", "ham"],
+        instructions: "Melt butter in large pot over medium heat until bubbles, and add finely chopped onion and saute for 3 minute. Stiryfry flour and whisk in whole milk and chicken broth, and add in diced potatoes and ham. Season with black pepper and salt, and simmer uncovered for 20 minutes. Serve with crusty bread for dipping."
+    }
+]
 
 function Diary() {
   let [scene, setScene] = useState(0);
@@ -87,7 +116,20 @@ function dropIngredient(event){
 
 
 return (
+
     <>
+    <div className="recipeMenu">
+        <h1>Menu</h1>
+        {
+            recipe.map(dish=>
+                <div className ="recipeCard" key={dish.name}>
+                    <img src={dish.image} alt={dish.name}/>
+                    <div className ="recipeText">
+                        <h3></h3>
+                    </div>
+            )
+        }
+    </div>
         <div className="groceries">
             <div className="groceries-grid">
                 {

@@ -1,166 +1,165 @@
-.groceries{
-    height: 100vh;
-    aspect-ratio: 423/552;
-    background-image: url("../images/inside_fridge.png");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    
-    position: relative;
-    margin: auto;
+.groceries {
+  height: 100vh;
+  aspect-ratio: 423/552;
+  background-image: url("../images/inside_fridge.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 
-}
-
-body{
-    margin:0;
-    height: 100vh;
-    background-image: url("../images/fridge_layout.jpg");
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-}
-.loading{
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    object-position: center;
-    display: block;
+  position: relative;
+  margin: auto;
 }
 
-.groceries-grid{
-    position: absolute;
-    top:10%;
-    bottom: 7%;
-    left: 11%;
-    right: 11%;
-display: grid;
-grid-template-columns: repeat(2, minmax(0,1fr));
-grid-template-rows: repeat(4, minmax(0,1fr));
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url("../images/fridge_layout.jpg");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
 }
-.groceries-grid > div{
-    min-height: 0;
-    min-width: 0;
-    /* outline: 1px dashed red; */
-}
-
-.insideFridge{
-    height: 100vh;
-    aspect-ratio: 423/552;
-    object-fit: fill;
-    display: block;
-    margin: auto;
+.loading {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-.groceries-grid >div{
-    cursor: grab;
+.groceries-grid {
+  position: absolute;
+  top: 10%;
+  bottom: 7%;
+  left: 11%;
+  right: 11%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.groceries-grid > div {
+  min-height: 0;
+  min-width: 0;
+  /* outline: 1px dashed red; */
 }
 
-.groceries-grid >div:active{
-    cursor: grabbing;
-}
-.groceries-grid model-viewer,.board-ingredient model-viewer{
-    pointer-events: none;
-    width: 100%;
-    height: 100%;
+.insideFridge {
+  height: 100vh;
+  aspect-ratio: 423/552;
+  object-fit: fill;
+  display: block;
+  margin: auto;
 }
 
-.cutting-board{
-    position: absolute;
-    bottom: 5%;
-    left: 3%;
-    width: 30vw;
-    height: 75vh;
-    background-image: url("../images/board.png");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    display: grid;
-    /* grid-template-columns: repeat(2, 90px);
+.groceries-grid > div {
+  cursor: grab;
+}
+
+.groceries-grid > div:active {
+  cursor: grabbing;
+}
+.groceries-grid model-viewer,
+.board-ingredient model-viewer {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+.cutting-board {
+  position: absolute;
+  bottom: 5%;
+  left: 3%;
+  width: 30vw;
+  height: 75vh;
+  background-image: url("../images/board.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: grid;
+  /* grid-template-columns: repeat(2, 90px);
     grid-template-rows: repeat(4, 90px);
     gap: 0px;
     justify-content: center;
 align-content: center; */
 }
 
-.board-ingredient{
-    min-width: 0;
-    min-height: 0;
+.board-ingredient {
+  min-width: 0;
+  min-height: 0;
 }
-.board-grid{
-    position: absolute;
-    top: 20%;
-    bottom: 20%;
-    left: 20%;
-    right: 20%;
+.board-grid {
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 20%;
+  right: 20%;
 
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    grid-template-rows: repeat(4, minmax(0,1fr));
-    gap:0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0;
 }
-.board-ingredient model-viewer{
-    width: 120%;
-    height: 120%;
-    pointer-events: none;
+.board-ingredient model-viewer {
+  width: 120%;
+  height: 120%;
+  pointer-events: none;
 }
-.recipeMenu{
-    position: absolute;
-    right: 2%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 27vw;
-    max-height: 85vh;
-    overflow-y: auto;
-    background-color: darkolivegreen;
-    padding: 15px;
-    border-radius: 15px;
-    box-sizing: border-box;
-
+.recipeMenu {
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 27vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: darkolivegreen;
+  padding: 15px;
+  border-radius: 15px;
+  box-sizing: border-box;
 }
-.recipeMenu h1{
-    text-align: center;
-    font-size: 28px;
-    margin: 0 0 15px;
-    cursor: pointer;
+.recipeMenu h1 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 15px;
+  cursor: pointer;
 }
-.recipeMenu h1:hover{
-    color: #a86b32;
+.recipeMenu h1:hover {
+  color: #a86b32;
 }
-.recipeCard{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-    transition: opacity 0.3s ease;
+.recipeCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  transition: opacity 0.3s ease;
 }
-.recipeCard img{
-    width: 40%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    border-radius: 8px;
-    cursor: pointer;
+.recipeCard img {
+  width: 40%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
 }
-.recipeText{
-    flex:1;
+.recipeText {
+  flex: 1;
 }
-.recipeText h3{
-    font-size: 16px;
-    margin: 0;
+.recipeText h3 {
+  font-size: 16px;
+  margin: 0;
 }
-.recipeDetail img{
-    width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    border-radius: 10px;
+.recipeDetail img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 10px;
 }
-.recipeDetail h2{
-    font-size: 22px;
-    text-align: center;
+.recipeDetail h2 {
+  font-size: 22px;
+  text-align: center;
 }
-.recipeDetail h3{
-    font-size: 18px;
+.recipeDetail h3 {
+  font-size: 18px;
 }
-.recipeDetail p{
-    font-size: 15px;
-    line-height: 1.6;
+.recipeDetail p {
+  font-size: 15px;
+  line-height: 1.6;
 }

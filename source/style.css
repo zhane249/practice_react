@@ -103,3 +103,64 @@ align-content: center; */
     height: 120%;
     pointer-events: none;
 }
+.recipeMenu{
+    position: absolute;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 27vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: darkolivegreen;
+    padding: 15px;
+    border-radius: 15px;
+    box-sizing: border-box;
+
+}
+.recipeMenu h1{
+    text-align: center;
+    font-size: 28px;
+    margin: 0 0 15px;
+    cursor: pointer;
+}
+.recipeMenu h1:hover{
+    color: #a86b32;
+}
+.recipeCard{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    transition: opacity 0.3s ease;
+}
+.recipeCard img{
+    width: 40%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.recipeText{
+    flex:1;
+}
+.recipeText h3{
+    font-size: 16px;
+    margin: 0;
+}
+.recipeDetail img{
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.recipeDetail h2{
+    font-size: 22px;
+    text-align: center;
+}
+.recipeDetail h3{
+    font-size: 18px;
+}
+.recipeDetail p{
+    font-size: 15px;
+    line-height: 1.6;
+}

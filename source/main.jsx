@@ -76,6 +76,7 @@ function Diary() {
   let [scene, setScene] = useState(0);
   let [ingredients, setIngredients] = useState([]);
   let [hovered, setHovered] = useState(null);
+  let [selectedRecipe, setSelectedRecipe] = useState(null);
   //screen timer
   useEffect(()=> {
    
@@ -114,20 +115,47 @@ function dropIngredient(event){
   }
 }
 
+let avaliableRecipes = recipe.filter(dish=>
+    dish.ingredients.every(item=>
+        ingredients.includes(item)
+    )
+)
 
 return (
 
     <>
     <div className="recipeMenu">
-        <h1>Menu</h1>
+        <h1 onClick={()=> setSelectedRecipe(null)}>
+            Menu
+        </h1>
         {
+            selectedRecipe == null?(
             recipe.map(dish=>
-                <div className ="recipeCard" key={dish.name}>
-                    <img src={dish.image} alt={dish.name}/>
+                <div className ="recipeCard" key={dish.name}
+                style={{opacity: avaliableRecipes.includes(dish)? 1: 0.3}}>
+                    <img src={dish.image} alt={dish.name}
+                    onClick={()=>{
+                        if(avaliableRecipes.includes(dish)){
+                            setSelectedRecipe(dish);
+                        }
+                    }}
+                    />
                     <div className ="recipeText">
-                        <h3></h3>
+                        <h3>{dish.name}</h3>
+                    </div>
                     </div>
             )
+        ):(
+            <div className = "recipeDetail">
+                <img
+                src={selectedRecipe.image}
+                alt={selectedRecipe.name}
+                />
+                <h2>{selectedRecipe.name}</h2>
+                <h3> Instructions</h3>
+                <p>{selectedRecipe.instructions}</p>
+                </div>
+        )
         }
     </div>
         <div className="groceries">
